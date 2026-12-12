@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comptroller — Quantum-secure AI agent infrastructure</title>
+<meta name="description" content="Comptroller is a decentralized security and governance protocol that oversees, audits and protects autonomous AI agents using post-quantum cryptography. Built on Solana.">
+<meta property="og:title" content="Comptroller — Autonomous intelligence. Quantum-resistant security.">
+<meta property="og:description" content="Security and financial oversight for the autonomous agent economy. Built on Solana.">
+<meta property="og:image" content="logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@ComptrollerLive">
+<meta name="theme-color" content="#0B1726">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div data-cr="1" class="cr pxg" style="background-color: #0B1726; color: #C5CDD6; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 15px; line-height: 1.65; position: relative; overflow-x: hidden">
+
+<!-- NAV -->
+<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(11,23,38,0.88); backdrop-filter: blur(6px); border-bottom: 2px solid #1C2E45">
+<div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F4FBFF">
+<img src="logo.png" alt="Comptroller logo" style="width: 32px; height: 37px; image-rendering: pixelated">
+<span style="font-family: 'Silkscreen', monospace; font-size: 18px; letter-spacing: 2px">COMPTROLLER</span>
+</a>
+<div class="navl" style="display: flex; gap: 22px; font-family: 'Silkscreen', monospace; font-size: 12px; letter-spacing: 1px">
+<a href="#features" style="color: #C5CDD6; text-decoration: none">Features</a>
+<a href="#gate" style="color: #C5CDD6; text-decoration: none">Gate</a>
+<a href="#risk" style="color: #C5CDD6; text-decoration: none">Risk</a>
+<a href="#contain" style="color: #C5CDD6; text-decoration: none">Contain</a>
+<a href="#audit" style="color: #C5CDD6; text-decoration: none">Audit</a>
+<a href="#token" style="color: #C5CDD6; text-decoration: none">Token</a>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<div class="auditw" style="display: flex; align-items: center; gap: 10px; font-family: 'Silkscreen', monospace; font-size: 11px; color: #9DF0FA">
+<span>AUDIT</span>
+<div style="width: 80px; height: 12px; border: 2px solid #2A3F57; padding: 1px"><div data-bar="1" style="width: 0%; height: 100%; background: #42F5C5"></div></div>
+<span data-pct="1" style="min-width: 38px">000%</span>
+</div>
+<a href="https://x.com/ComptrollerLive" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Comptroller on X (@ComptrollerLive)" title="@ComptrollerLive on X" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 2px solid #C5CDD6; background: #0B1726"><svg width="18" height="16" viewBox="0 0 9 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#F4FBFF" d="M0 0h2v1h-2zM7 0h2v1h-2zM1 1h2v1h-2zM6 1h2v1h-2zM2 2h2v1h-2zM5 2h2v1h-2zM3 3h3v1h-3zM3 4h3v1h-3zM2 5h2v1h-2zM5 5h2v1h-2zM1 6h2v1h-2zM6 6h2v1h-2zM0 7h2v1h-2zM7 7h2v1h-2z"/></svg></a>
+<button type="button" class="btn" data-act="connectWallet" aria-label="{{ walletAria }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 2px solid #42F5C5; background: {{walletBg}}; color: {{walletFg}}; font-family: 'Silkscreen', monospace; font-size: 12px; letter-spacing: 1px; white-space: nowrap"><span style="width: 8px; height: 8px; background: {{walletDot}}"></span>{{walletLabel}}</button>
+</div>
+</div>
+<template data-list="walletMsgList" data-as="m">
+<div role="status" style="position: absolute; right: 24px; top: 72px; max-width: 360px; padding: 10px 14px; background: #33260F; border: 2px solid #FFB547; color: #FFB547; font-size: 12.5px; line-height: 1.5">{{walletMsg}}</div>
+</template>
+</nav>
+
+<!-- AUDIT CHECKLIST RAIL -->
+<aside class="rail" aria-label="Audit checklist" style="position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 40; width: 124px; padding: 12px 10px; background: rgba(8,18,31,0.9); border: 2px solid #1C2E45; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 1px">
+<div style="color: #F4FBFF; margin-bottom: 8px">CHECKLIST</div>
+<template data-list="rail" data-as="r">
+<div style="display: flex; align-items: center; gap: 8px; padding: 3px 0; color: {{r.fg}}">
+<span style="width: 12px; height: 12px; border: 2px solid {{r.bc}}; display: inline-flex; align-items: center; justify-content: center; flex: none">
+{{r.chkHtml}}
+</span>
+<span>{{r.l}}</span>
+</div>
+</template>
+</aside>
+
+<!-- HERO -->
+<header id="top" style="position: relative; padding: 150px 0 90px">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="display: inline-flex; gap: 10px; align-items: center; border: 2px solid #1F6E66; padding: 6px 12px; font-family: 'Silkscreen', monospace; font-size: 11px; letter-spacing: 2px; color: #42F5C5">
+<span style="width: 8px; height: 8px; background: #42F5C5" class="blink"></span>
+Quantum-secure AI agent infrastructure
+</div>
+<h1 class="h1x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 60px; line-height: 1.04; color: #F4FBFF; margin: 26px 0 22px; letter-spacing: -1px">Autonomous intelligence.<br><span class="glitch" style="display: inline-block; color: #42F5C5">Quantum-resistant</span> security.</h1>
+<p style="margin: 0 0 30px; max-width: 540px; font-size: 16px; color: #C5CDD6">Comptroller is a decentralized security and governance protocol designed to oversee, audit, and protect autonomous AI agents using post-quantum cryptography.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px">
+<a href="#gate" class="btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: #42F5C5; color: #0B1726; text-decoration: none; font-family: 'Silkscreen', monospace; font-size: 14px; letter-spacing: 1px; border: 2px solid #42F5C5">Run the gate ▸</a>
+<a href="#features" class="btn" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; color: #F4FBFF; text-decoration: none; font-family: 'Silkscreen', monospace; font-size: 14px; letter-spacing: 1px; border: 2px solid #C5CDD6">Explore protocol</a>
+</div>
+<div style="font-size: 14px; color: #8A9BB0; border-left: 4px solid #1F6E66; padding: 6px 0 6px 14px">comptroller@solana:~$ <span data-type="1" style="color: #9DF0FA">verify identity</span><span class="blink" style="color: #42F5C5">█</span></div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; position: relative">
+<div style="position: relative; border: 2px solid #1C2E45; background: #08121F">
+<canvas data-hero="1" role="img" aria-label="Pixel Comptroller clipboard logo assembling from scattered pixels" style="display: block; width: 100%; height: 560px; touch-action: pan-y"></canvas>
+<div class="scan" style="position: absolute; inset: 0"></div>
+<div style="position: absolute; left: 12px; top: 10px; font-family: 'Silkscreen', monospace; font-size: 10px; color: #42F5C5; letter-spacing: 1px">SIG: ML-DSA ▪ KEM: ML-KEM</div>
+<div style="position: absolute; right: 12px; bottom: 10px; font-family: 'Silkscreen', monospace; font-size: 10px; color: #8A9BB0; letter-spacing: 1px">Move your cursor through it ▸</div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- MARQUEE -->
+<div aria-hidden="true" style="border-top: 2px solid #1C2E45; border-bottom: 2px solid #1C2E45; background: #42F5C5; overflow: hidden; white-space: nowrap">
+<div class="marq" style="display: inline-block; padding: 12px 0; font-family: 'Silkscreen', monospace; font-size: 15px; letter-spacing: 2px; color: #0B1726">ML-KEM ▪ ML-DSA ▪ SLH-DSA ▪ Built on Solana ▪ Agent identity ▪ Treasury vaults ▪ Risk scoring ▪ Emergency containment ▪ Audit trails ▪ ML-KEM ▪ ML-DSA ▪ SLH-DSA ▪ Built on Solana ▪ Agent identity ▪ Treasury vaults ▪ Risk scoring ▪ Emergency containment ▪ Audit trails ▪ </div>
+</div>
+
+<!-- 01 OVERVIEW -->
+<section id="overview" style="padding: 130px 0 110px">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 01 ] The problem</div>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 46px; line-height: 1.1; color: #F4FBFF; margin: 14px 0 26px; max-width: 900px">Agents now hold the keys. Who audits the agents?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div class="rv" style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 18px; font-size: 16px">As AI agents become increasingly responsible for managing digital assets, executing transactions, operating businesses, and communicating with other agents, traditional security infrastructure may become insufficient.</p>
+<p style="margin: 0 0 18px; font-size: 16px">Comptroller acts as an autonomous oversight layer that ensures AI agents operate within authorized parameters while protecting their identities, communications, and financial operations against future quantum computing threats.</p>
+<p style="margin: 0; font-size: 16px; color: #9DF0FA">Built on Solana, Comptroller combines autonomous AI governance, post-quantum cryptography, and programmable financial controls into a unified security infrastructure.</p>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="rv d1" style="display: flex; gap: 16px; align-items: center; border: 2px solid #2A3F57; background: #0E1C2E; padding: 18px">
+<svg width="36" height="36" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#42F5C5" d="M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM3 3h3v1h-3zM8 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM3 5h3v1h-3zM8 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM2 8h5v1h-5z"/></svg>
+<div><div style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 14px">Agents manage assets</div><div style="font-size: 13px; color: #8A9BB0">Machine-controlled capital, held by keys no human signs.</div></div>
+</div>
+<div class="rv d2" style="display: flex; gap: 16px; align-items: center; border: 2px solid #2A3F57; background: #0E1C2E; padding: 18px">
+<svg width="36" height="36" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9DF0FA" d="M6 1h2v1h-2zM6 2h2v1h-2zM3 3h2v1h-2zM6 3h2v1h-2zM3 4h2v1h-2zM6 4h2v1h-2zM0 5h2v1h-2zM3 5h2v1h-2zM6 5h2v1h-2zM0 6h2v1h-2zM3 6h2v1h-2zM6 6h2v1h-2zM0 7h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM0 8h9v1h-9z"/></svg>
+<div><div style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 14px">Agents execute transactions</div><div style="font-size: 13px; color: #8A9BB0">Decisions settle on-chain in seconds, around the clock.</div></div>
+</div>
+<div class="rv d3" style="display: flex; gap: 16px; align-items: center; border: 2px solid #2A3F57; background: #0E1C2E; padding: 18px">
+<svg width="36" height="36" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#FFB547" d="M3 1h3v1h-3zM1 2h2v1h-2zM6 2h2v1h-2zM0 3h1v1h-1zM4 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h3v1h-3zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM1 6h2v1h-2zM6 6h2v1h-2zM3 7h3v1h-3z"/></svg>
+<div><div style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 14px">Agents talk to agents</div><div style="font-size: 13px; color: #8A9BB0">Sensitive data crosses channels built for a pre-quantum world.</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 02 FEATURES -->
+<section id="features" style="padding: 110px 0; background: #08121F; border-top: 2px solid #1C2E45; border-bottom: 2px solid #1C2E45">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 02 ] Core features</div>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 46px; line-height: 1.1; color: #F4FBFF; margin: 14px 0 40px">Seven layers between an agent and your capital.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px">
+<div class="rv card" style="border: 2px solid #2A3F57; background: #0E1C2E; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px"><svg width="40" height="40" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#42F5C5" d="M0 0h9v1h-9zM0 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM2 2h2v1h-2zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h2v1h-2zM5 3h3v1h-3zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM2 5h2v1h-2zM5 5h2v1h-2zM8 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM0 7h9v1h-9z"/></svg><span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0">F-01</span></div>
+<h3 style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 17px; line-height: 1.25; color: #F4FBFF; margin: 0 0 10px">Quantum-resistant agent identity</h3>
+<p style="margin: 0; font-size: 13.5px; color: #A9B6C4">Every registered AI agent receives a cryptographically verifiable identity secured through post-quantum digital signatures.</p>
+</div>
+<div class="rv d1 card" style="border: 2px solid #2A3F57; background: #0E1C2E; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px"><svg width="40" height="40" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#42F5C5" d="M3 1h3v1h-3zM1 2h2v1h-2zM6 2h2v1h-2zM0 3h1v1h-1zM4 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h3v1h-3zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM1 6h2v1h-2zM6 6h2v1h-2zM3 7h3v1h-3z"/></svg><span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0">F-02</span></div>
+<h3 style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 17px; line-height: 1.25; color: #F4FBFF; margin: 0 0 10px">Autonomous oversight</h3>
+<p style="margin: 0; font-size: 13.5px; color: #A9B6C4">Specialized Comptroller agents continuously monitor other AI agents for suspicious behavior, unauthorized transactions, and security vulnerabilities.</p>
+</div>
+<div class="rv d2 card" style="border: 2px solid #2A3F57; background: #0E1C2E; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px"><svg width="40" height="40" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#42F5C5" d="M0 0h9v1h-9zM0 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM3 2h3v1h-3zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h3v1h-3zM0 5h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM3 6h3v1h-3zM8 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM0 8h9v1h-9z"/></svg><span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0">F-03</span></div>
+<h3 style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 17px; line-height: 1.25; color: #F4FBFF; margin: 0 0 10px">Quantum-secure treasury management</h3>
+<p style="margin: 0; font-size: 13.5px; color: #A9B6C4">AI agents manage digital assets through programmable vaults with spending limits, authorization requirements, and post-quantum verification.</p>
+</div>
+<div class="rv d3 card" style="border: 2px solid #2A3F57; background: #0E1C2E; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px"><svg width="40" height="40" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#42F5C5" d="M3 0h3v1h-3zM2 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h7v1h-7zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM1 8h7v1h-7z"/></svg><span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0">F-04</span></div>
+<h3 style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 17px; line-height: 1.25; color: #F4FBFF; margin: 0 0 10px">Agent-to-agent encryption</h3>
+<p style="margin: 0; font-size: 13.5px; color: #A9B6C4">Secure communication channels using post-quantum key establishment to protect sensitive information exchanged between autonomous agents.</p>
+</div>
+<div class="rv card" style="border: 2px solid #2A3F57; background: #0E1C2E; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px"><svg width="40" height="40" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#42F5C5" d="M6 1h2v1h-2zM6 2h2v1h-2zM3 3h2v1h-2zM6 3h2v1h-2zM3 4h2v1h-2zM6 4h2v1h-2zM0 5h2v1h-2zM3 5h2v1h-2zM6 5h2v1h-2zM0 6h2v1h-2zM3 6h2v1h-2zM6 6h2v1h-2zM0 7h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM0 8h9v1h-9z"/></svg><span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0">F-05</span></div>
+<h3 style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 17px; line-height: 1.25; color: #F4FBFF; margin: 0 0 10px">Real-time risk assessment</h3>
+<p style="margin: 0; font-size: 13.5px; color: #A9B6C4">Every registered agent receives a dynamic security score based on its behavior, financial exposure, permissions, and operational history.</p>
+</div>
+<div class="rv d1 card" style="border: 2px solid #2A3F57; background: #0E1C2E; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px"><svg width="40" height="40" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#FFB547" d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM0 1h9v1h-9zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h5v1h-5zM8 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM2 5h5v1h-5zM8 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM0 7h9v1h-9zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1z"/></svg><span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0">F-06</span></div>
+<h3 style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 17px; line-height: 1.25; color: #F4FBFF; margin: 0 0 10px">Emergency containment</h3>
+<p style="margin: 0; font-size: 13.5px; color: #A9B6C4">Suspicious agents can have their protocol-managed permissions revoked, transactions blocked, and vault access restricted.</p>
+</div>
+<div class="rv d2 card" style="border: 2px solid #2A3F57; background: #0E1C2E; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px"><svg width="40" height="40" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#42F5C5" d="M0 0h3v1h-3zM6 0h3v1h-3zM0 1h1v1h-1zM2 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM0 2h3v1h-3zM6 2h3v1h-3zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM2 6h2v1h-2zM5 6h2v1h-2zM3 7h1v1h-1zM5 7h1v1h-1zM3 8h3v1h-3z"/></svg><span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0">F-07</span></div>
+<h3 style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 17px; line-height: 1.25; color: #F4FBFF; margin: 0 0 10px">Verifiable audit trails</h3>
+<p style="margin: 0; font-size: 13.5px; color: #A9B6C4">Agent decisions, financial activities, and security incidents are recorded in tamper-evident audit logs.</p>
+</div>
+<a href="#gate" class="rv d3 card" style="border: 2px dashed #42F5C5; background: #0B1726; padding: 22px; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #42F5C5">F-∞</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 22px; line-height: 1.2; color: #F4FBFF">See them work together ▸</span>
+<span style="font-size: 13px; color: #9DF0FA">Send a transaction through the gate below.</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- 03 GATE -->
+<section id="gate" style="padding: 120px 0 100px">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 03 ] How it works</div>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 46px; line-height: 1.1; color: #F4FBFF; margin: 14px 0 18px">Every transaction passes the gate.</h2>
+<p class="rv" style="margin: 0 0 36px; max-width: 760px; font-size: 16px">Comptroller acts as the security intermediary between autonomous AI agents and blockchain execution. Whenever an agent attempts a financial operation, Comptroller verifies its identity, evaluates the transaction's risk, checks its authorized permissions, and approves or rejects execution through protocol-controlled accounts.</p>
+
+<div class="rv" style="border: 2px solid #2A3F57; background: #08121F">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 2px solid #1C2E45; font-family: 'Silkscreen', monospace; font-size: 11px; letter-spacing: 1px">
+<span style="color: #F4FBFF">Transaction gate</span>
+<span style="color: #8A9BB0">Pick an agent · pick an operation · submit</span>
+</div>
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 300px; min-width: 0; padding: 22px; border-right: 2px solid #1C2E45; display: flex; flex-direction: column; gap: 18px">
+<div>
+<div style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0; margin-bottom: 8px">1 · Choose agent</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<template data-list="agents" data-as="a">
+<button type="button" class="btn" data-act="@a.pick" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 8px 12px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 13px; border: 2px solid {{a.bc}}; background: {{a.bg}}; color: {{a.fg}}"><span style="font-weight: 600">{{a.id}}</span><span>{{a.name}}</span></button>
+</template>
+</div>
+</div>
+<div>
+<div style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0; margin-bottom: 8px">2 · Choose operation</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<template data-list="ops" data-as="o">
+<button type="button" class="btn" data-act="@o.pick" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 8px 12px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 13px; border: 2px solid {{o.bc}}; background: {{o.bg}}; color: {{o.fg}}"><span>{{o.label}}</span><span style="font-weight: 600">{{o.amt}} USDC</span></button>
+</template>
+</div>
+</div>
+<button type="button" class="btn" data-act="run" data-dis="running" style="min-height: 52px; border: 2px solid #42F5C5; background: #42F5C5; color: #0B1726; font-family: 'Silkscreen', monospace; font-size: 15px; letter-spacing: 1px">3 · Submit to gate ▸</button>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
+<template data-list="stages" data-as="s">
+<div class="stage" style="border: 2px solid {{s.bc}}; background: {{s.bg}}; padding: 14px; min-height: 150px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 11px"><span style="color: #8A9BB0">{{s.n}}</span><span style="color: {{s.fg}}">{{s.tag}}</span></div>
+<div style="font-family: 'Silkscreen', monospace; font-size: 14px; line-height: 1.25; color: #F4FBFF">{{s.name}}</div>
+<div style="font-size: 12px; line-height: 1.45; color: {{s.fg}}">{{s.msg}}</div>
+</div>
+</template>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 2px solid {{vc}}; padding: 12px 16px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 12px; color: #8A9BB0">Verdict</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 24px; letter-spacing: 2px; color: {{vc}}">{{verdict}}</span>
+</div>
+<div role="log" aria-live="polite" style="background: #050D17; border: 2px solid #1C2E45; padding: 14px 16px; min-height: 150px; font-size: 12.5px; line-height: 1.7; color: #9DF0FA">
+<template data-list="log" data-as="l"><div>{{l}}</div></template>
+<span class="blink" style="color: #42F5C5">█</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<div class="rv" style="border: 2px solid #2A3F57; padding: 22px; background: #0E1C2E">
+<div style="font-family: 'Silkscreen', monospace; font-size: 22px; color: #42F5C5">ML-KEM</div>
+<div style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0; margin: 4px 0 12px">Key establishment</div>
+<p style="margin: 0; font-size: 13.5px">Lattice-based key encapsulation for setting up encrypted agent-to-agent channels.</p>
+</div>
+<div class="rv d1" style="border: 2px solid #2A3F57; padding: 22px; background: #0E1C2E">
+<div style="font-family: 'Silkscreen', monospace; font-size: 22px; color: #42F5C5">ML-DSA</div>
+<div style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0; margin: 4px 0 12px">Digital signatures</div>
+<p style="margin: 0; font-size: 13.5px">Lattice-based signatures for agent identity and transaction authorization.</p>
+</div>
+<div class="rv d2" style="border: 2px solid #2A3F57; padding: 22px; background: #0E1C2E">
+<div style="font-family: 'Silkscreen', monospace; font-size: 22px; color: #42F5C5">SLH-DSA</div>
+<div style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0; margin: 4px 0 12px">Digital signatures</div>
+<p style="margin: 0; font-size: 13.5px">Stateless hash-based signatures, an alternative that rests on hash functions alone.</p>
+</div>
+</div>
+<p class="rv" style="margin: 18px 0 0; padding: 14px 18px; border: 2px dashed #2A3F57; font-size: 13px; color: #A9B6C4">Note: post-quantum verification would require an additional implementation layer on Solana. The protocol would not automatically make the underlying blockchain quantum-resistant.</p>
+</div>
+</section>
+
+<!-- 04 RISK -->
+<section id="risk" style="padding: 110px 0; background: #08121F; border-top: 2px solid #1C2E45; border-bottom: 2px solid #1C2E45">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 04 ] Real-time risk assessment</div>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 46px; line-height: 1.1; color: #F4FBFF; margin: 14px 0 18px">A security score that moves with the agent.</h2>
+<p class="rv" style="margin: 0 0 40px; max-width: 720px; font-size: 16px">Behavior, financial exposure, permissions and operational history feed one dynamic score. Drag the inputs and watch the agent's standing change.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div class="rv" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 26px; border: 2px solid #2A3F57; background: #0E1C2E; padding: 26px">
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px"><label for="r-a" style="color: #F4FBFF">Behavioral anomalies (24h)</label><span style="color: #42F5C5; font-weight: 600">{{a}}</span></div><input id="r-a" type="range" min="0" max="10" step="1" value="{{ a }}" data-input="setA"></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px"><label for="r-e" style="color: #F4FBFF">Financial exposure (% of vault)</label><span style="color: #42F5C5; font-weight: 600">{{e}}%</span></div><input id="r-e" type="range" min="0" max="100" step="1" value="{{ e }}" data-input="setE"></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px"><label for="r-p" style="color: #F4FBFF">Permission scope</label><span style="color: #42F5C5; font-weight: 600">{{p}}%</span></div><input id="r-p" type="range" min="0" max="100" step="1" value="{{ p }}" data-input="setP"></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px"><label for="r-h" style="color: #F4FBFF">Clean operating history (months)</label><span style="color: #42F5C5; font-weight: 600">{{h}}</span></div><input id="r-h" type="range" min="0" max="36" step="1" value="{{ h }}" data-input="setH"></div>
+</div>
+<div class="rv d1" style="flex: 1 1 380px; min-width: 0; border: 2px solid {{tierColor}}; background: #050D17; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0"><span>AGT-07 · security score</span><span>drag the inputs</span></div>
+<div style="display: flex; align-items: flex-end; gap: 14px"><span class="big" style="font-family: 'Silkscreen', monospace; font-size: 112px; line-height: .85; color: {{tierColor}}">{{score}}</span><span style="font-family: 'Silkscreen', monospace; font-size: 18px; color: #8A9BB0; padding-bottom: 6px">/100</span></div>
+<div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px" aria-hidden="true">
+<template data-list="meter" data-as="m"><div style="height: 26px; background: {{m.bg}}"></div></template>
+</div>
+<div style="font-family: 'Silkscreen', monospace; font-size: 26px; letter-spacing: 2px; color: {{tierColor}}">{{tierName}}</div>
+<div style="font-size: 14px; color: #C5CDD6">{{tierText}}</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-family: 'Silkscreen', monospace; font-size: 9px; color: #8A9BB0; border-top: 2px solid #1C2E45; padding-top: 12px">
+<span style="border-top: 4px solid #FF8A8A; padding-top: 6px">0–24 contained</span><span style="border-top: 4px solid #FFB547; padding-top: 6px">25–49 restricted</span><span style="border-top: 4px solid #9DF0FA; padding-top: 6px">50–74 monitored</span><span style="border-top: 4px solid #42F5C5; padding-top: 6px">75+ trusted</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 05 QUANTUM -->
+<section id="quantum" style="padding: 120px 0">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 05 ] Why post-quantum</div>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 46px; line-height: 1.1; color: #F4FBFF; margin: 14px 0 18px">Built for the day the math breaks.</h2>
+<p class="rv" style="margin: 0 0 40px; max-width: 780px; font-size: 16px">Most blockchain signatures today rest on elliptic-curve cryptography. A large enough quantum computer running Shor's algorithm could forge them. Comptroller's proposed architecture uses NIST-standardized lattice and hash-based schemes, designed to resist that attack. Scroll to raise quantum capability, or drag the slider to take over.</p>
+<div class="rv" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 28px; border: 2px solid #2A3F57; background: #0E1C2E; padding: 16px 20px">
+<label for="q-cap" style="font-family: 'Silkscreen', monospace; font-size: 12px; color: #F4FBFF; flex: none">Quantum capability</label>
+<div style="flex: 1 1 260px; min-width: 0"><input id="q-cap" type="range" min="0" max="100" step="1" value="{{ q }}" data-input="setQ"></div>
+<span style="font-family: 'Silkscreen', monospace; font-size: 18px; color: #42F5C5; min-width: 56px; text-align: right">{{q}}%</span>
+<button type="button" class="btn" data-act="autoQ" style="min-height: 44px; padding: 0 14px; border: 2px solid #2A3F57; background: #0B1726; color: #C5CDD6; font-family: 'Silkscreen', monospace; font-size: 11px">{{qMode}}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div class="rv" style="flex: 1 1 400px; min-width: 0; border: 2px solid #2A3F57; background: #050D17; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 10px"><span style="font-family: 'Silkscreen', monospace; font-size: 15px; color: #F4FBFF">Classical · elliptic curve</span><span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: {{cStatC}}">{{cStat}}</span></div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px">
+<template data-list="qc" data-as="c"><div class="qc" style="aspect-ratio: 1; background: {{c.bg}}; opacity: {{c.o}}; transform: translateY({{c.y}}px)"></div></template>
+</div>
+<div style="margin-top: 14px; font-size: 12.5px; color: #8A9BB0">Elliptic-curve signatures exposed: {{brokenPct}}%</div>
+</div>
+<div class="rv d1" style="flex: 1 1 400px; min-width: 0; border: 2px solid #1F6E66; background: #050D17; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 10px"><span style="font-family: 'Silkscreen', monospace; font-size: 15px; color: #F4FBFF">Post-quantum · ML-DSA</span><span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: #42F5C5">HOLDING</span></div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px">
+<template data-list="qp" data-as="c"><div style="aspect-ratio: 1; background: {{c.bg}}"></div></template>
+</div>
+<div style="margin-top: 14px; font-size: 12.5px; color: #8A9BB0">Lattice problems have no known efficient quantum attack</div>
+</div>
+</div>
+<p class="rv" style="margin: 18px 0 0; font-size: 12.5px; color: #8A9BB0">Quantum computers able to break today's elliptic-curve signatures do not yet exist. The point is to be ready before they do.</p>
+</div>
+</section>
+
+<!-- 06 CONTAIN -->
+<section id="contain" style="padding: 110px 0; background: #08121F; border-top: 2px solid #1C2E45; border-bottom: 2px solid #1C2E45">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 06 ] Oversight + containment</div>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 46px; line-height: 1.1; color: #F4FBFF; margin: 14px 0 18px">Spot it. Box it. Revoke it.</h2>
+<p class="rv" style="margin: 0 0 36px; max-width: 760px; font-size: 16px">Comptroller agents watch the swarm continuously. When one flags amber, click it: its protocol-managed permissions are revoked, its transactions blocked and its vault access restricted.</p>
+<div class="rv" style="display: flex; flex-wrap: wrap; border: 2px solid #2A3F57">
+<div style="flex: 3 1 520px; min-width: 0; position: relative">
+<canvas data-swarm="1" role="img" aria-label="Swarm of pixel AI agents; amber agents are flagged as suspicious and can be contained" style="display: block; width: 100%; height: 440px; cursor: crosshair"></canvas>
+<div style="position: absolute; left: 12px; top: 10px; font-family: 'Silkscreen', monospace; font-size: 10px; color: #8A9BB0">Agent swarm · click an amber agent</div>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; border-left: 2px solid #1C2E45; background: #0E1C2E; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+<div style="border: 2px solid #2A3F57; padding: 10px 4px"><div style="font-family: 'Silkscreen', monospace; font-size: 26px; color: #42F5C5">36</div><div style="font-family: 'Silkscreen', monospace; font-size: 9px; color: #8A9BB0">Watched</div></div>
+<div style="border: 2px solid #2A3F57; padding: 10px 4px"><div style="font-family: 'Silkscreen', monospace; font-size: 26px; color: #FFB547">{{flagged}}</div><div style="font-family: 'Silkscreen', monospace; font-size: 9px; color: #8A9BB0">Flagged</div></div>
+<div style="border: 2px solid #2A3F57; padding: 10px 4px"><div style="font-family: 'Silkscreen', monospace; font-size: 26px; color: #C5CDD6">{{contained}}</div><div style="font-family: 'Silkscreen', monospace; font-size: 9px; color: #8A9BB0">Contained</div></div>
+</div>
+<button type="button" class="btn" data-act="containAll" style="min-height: 46px; border: 2px solid #FFB547; background: #33260F; color: #FFB547; font-family: 'Silkscreen', monospace; font-size: 12px">Contain all flagged</button>
+<button type="button" class="btn" data-act="releaseAll" style="min-height: 44px; border: 2px solid #2A3F57; background: #0B1726; color: #C5CDD6; font-family: 'Silkscreen', monospace; font-size: 12px">Release after review</button>
+<div role="log" aria-live="polite" style="flex: 1; background: #050D17; border: 2px solid #1C2E45; padding: 12px; font-size: 11.5px; line-height: 1.6; color: #9DF0FA; min-height: 120px">
+<template data-list="clog" data-as="l"><div>{{l}}</div></template>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 07 AUDIT -->
+<section id="audit" style="padding: 120px 0">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 07 ] Verifiable audit trails</div>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 46px; line-height: 1.1; color: #F4FBFF; margin: 14px 0 18px">Tamper with history. Watch it refuse.</h2>
+<p class="rv" style="margin: 0 0 36px; max-width: 760px; font-size: 16px">Each record is hashed together with the one before it. Edit any entry and its recomputed hash stops matching, so everything after it can no longer be trusted. Try it.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<template data-list="blocks" data-as="b">
+<div style="border: 2px solid {{b.bc}}; background: {{b.bg}}; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'Silkscreen', monospace; font-size: 11px"><span style="color: #8A9BB0">Block {{b.n}}</span><span style="color: {{b.sc}}">{{b.stat}}</span></div>
+<div style="font-size: 14px; color: #F4FBFF; min-height: 44px">{{b.data}}</div>
+<div style="font-size: 11.5px; line-height: 1.6; color: #8A9BB0; border-top: 2px solid #1C2E45; padding-top: 8px">
+<div>prev&#160;&#160;&#160;{{b.prev}}</div>
+<div>stored&#160;<span style="color: #C5CDD6">{{b.hash}}</span></div>
+<div>calc&#160;&#160;&#160;<span style="color: {{b.sc}}">{{b.calc}}</span></div>
+</div>
+<button type="button" class="btn" data-act="@b.tamper" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 2px solid #2A3F57; background: #0B1726; color: #FFB547; font-family: 'Silkscreen', monospace; font-size: 11px">Tamper with this entry</button>
+</div>
+</template>
+</div>
+<div class="rv" style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border: 2px solid {{chainC}}; padding: 14px 18px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; color: {{chainC}}">{{chainMsg}}</span>
+<button type="button" class="btn" data-act="restore" style="min-height: 44px; padding: 0 16px; border: 2px solid #42F5C5; background: #0F2E2E; color: #42F5C5; font-family: 'Silkscreen', monospace; font-size: 12px">Restore original log</button>
+</div>
+</div>
+</section>
+
+<!-- 08 TOKEN -->
+<section id="token" style="padding: 110px 0; background: #08121F; border-top: 2px solid #1C2E45; border-bottom: 2px solid #1C2E45">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 08 ] $COMPTROLLER</div>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 46px; line-height: 1.1; color: #F4FBFF; margin: 14px 0 18px">The token that powers oversight.</h2>
+<p class="rv" style="margin: 0 0 40px; max-width: 720px; font-size: 16px">The native token powers the security and oversight ecosystem.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 36px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="rv card" style="display: flex; gap: 16px; border: 2px solid #2A3F57; background: #0E1C2E; padding: 16px 18px"><span style="font-family: 'Silkscreen', monospace; color: #42F5C5; font-size: 13px; flex: none; width: 28px">T1</span><div><div style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 14px">Agent registration</div><div style="font-size: 13.5px; color: #A9B6C4">Developers pay registration fees to onboard AI agents.</div></div></div>
+<div class="rv d1 card" style="display: flex; gap: 16px; border: 2px solid #2A3F57; background: #0E1C2E; padding: 16px 18px"><span style="font-family: 'Silkscreen', monospace; color: #42F5C5; font-size: 13px; flex: none; width: 28px">T2</span><div><div style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 14px">Security staking</div><div style="font-size: 13.5px; color: #A9B6C4">Independent security operators stake tokens to participate in verification and auditing.</div></div></div>
+<div class="rv d2 card" style="display: flex; gap: 16px; border: 2px solid #2A3F57; background: #0E1C2E; padding: 16px 18px"><span style="font-family: 'Silkscreen', monospace; color: #42F5C5; font-size: 13px; flex: none; width: 28px">T3</span><div><div style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 14px">Protocol fees</div><div style="font-size: 13.5px; color: #A9B6C4">Premium security services, treasury management, and agent verification generate revenue.</div></div></div>
+<div class="rv d3 card" style="display: flex; gap: 16px; border: 2px solid #2A3F57; background: #0E1C2E; padding: 16px 18px"><span style="font-family: 'Silkscreen', monospace; color: #FFB547; font-size: 13px; flex: none; width: 28px">T4</span><div><div style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 14px">Slashing</div><div style="font-size: 13.5px; color: #A9B6C4">Operators that submit provably fraudulent attestations lose a portion of their stake.</div></div></div>
+<div class="rv card" style="display: flex; gap: 16px; border: 2px solid #2A3F57; background: #0E1C2E; padding: 16px 18px"><span style="font-family: 'Silkscreen', monospace; color: #42F5C5; font-size: 13px; flex: none; width: 28px">T5</span><div><div style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 14px">Governance</div><div style="font-size: 13.5px; color: #A9B6C4">Token holders vote on security standards, protocol upgrades, and treasury allocations.</div></div></div>
+</div>
+<div class="rv d1" style="flex: 1 1 400px; min-width: 0; border: 2px solid #2A3F57; background: #050D17; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 11px"><span style="color: #F4FBFF">Token flywheel</span><span style="color: #8A9BB0">Spins as you scroll</span></div>
+<svg viewBox="0 0 320 320" role="img" aria-label="Flywheel: more agents, more demand for security, protocol revenue, reinvestment" shape-rendering="crispEdges" style="width: 100%; max-width: 320px; align-self: center">
+<g data-ring="1" style="transform-box: fill-box; transform-origin: center">
+<rect x="157" y="37" width="6" height="6" fill="#1F6E66"></rect><rect x="188" y="41" width="6" height="6" fill="#1F6E66"></rect><rect x="217" y="53" width="6" height="6" fill="#42F5C5"></rect><rect x="242" y="72" width="6" height="6" fill="#1F6E66"></rect><rect x="261" y="97" width="6" height="6" fill="#1F6E66"></rect><rect x="273" y="126" width="6" height="6" fill="#1F6E66"></rect><rect x="277" y="157" width="6" height="6" fill="#1F6E66"></rect><rect x="273" y="188" width="6" height="6" fill="#1F6E66"></rect><rect x="261" y="217" width="6" height="6" fill="#42F5C5"></rect><rect x="242" y="242" width="6" height="6" fill="#1F6E66"></rect><rect x="217" y="261" width="6" height="6" fill="#1F6E66"></rect><rect x="188" y="273" width="6" height="6" fill="#1F6E66"></rect><rect x="157" y="277" width="6" height="6" fill="#1F6E66"></rect><rect x="126" y="273" width="6" height="6" fill="#1F6E66"></rect><rect x="97" y="261" width="6" height="6" fill="#42F5C5"></rect><rect x="72" y="242" width="6" height="6" fill="#1F6E66"></rect><rect x="53" y="217" width="6" height="6" fill="#1F6E66"></rect><rect x="41" y="188" width="6" height="6" fill="#1F6E66"></rect><rect x="37" y="157" width="6" height="6" fill="#1F6E66"></rect><rect x="41" y="126" width="6" height="6" fill="#1F6E66"></rect><rect x="53" y="97" width="6" height="6" fill="#42F5C5"></rect><rect x="72" y="72" width="6" height="6" fill="#1F6E66"></rect><rect x="97" y="53" width="6" height="6" fill="#1F6E66"></rect><rect x="126" y="41" width="6" height="6" fill="#1F6E66"></rect>
+<rect x="150" y="20" width="20" height="10" fill="#9DF0FA"></rect>
+</g>
+<rect x="138" y="18" width="44" height="44" fill="{{n0}}" stroke="#42F5C5" stroke-width="2"></rect><text x="160" y="46" text-anchor="middle" font-family="Silkscreen, monospace" font-size="16" fill="#F4FBFF">01</text>
+<rect x="258" y="138" width="44" height="44" fill="{{n1}}" stroke="#42F5C5" stroke-width="2"></rect><text x="280" y="166" text-anchor="middle" font-family="Silkscreen, monospace" font-size="16" fill="#F4FBFF">02</text>
+<rect x="138" y="258" width="44" height="44" fill="{{n2}}" stroke="#42F5C5" stroke-width="2"></rect><text x="160" y="286" text-anchor="middle" font-family="Silkscreen, monospace" font-size="16" fill="#F4FBFF">03</text>
+<rect x="18" y="138" width="44" height="44" fill="{{n3}}" stroke="#42F5C5" stroke-width="2"></rect><text x="40" y="166" text-anchor="middle" font-family="Silkscreen, monospace" font-size="16" fill="#F4FBFF">04</text>
+<text x="160" y="156" text-anchor="middle" font-family="Silkscreen, monospace" font-size="13" fill="#8A9BB0">STAGE</text>
+<text x="160" y="184" text-anchor="middle" font-family="Silkscreen, monospace" font-size="28" fill="#42F5C5">{{fwN}}</text>
+</svg>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<template data-list="fwBtns" data-as="f">
+<button type="button" class="btn" data-act="@f.pick" style="min-height: 44px; padding: 8px 10px; text-align: left; border: 2px solid {{f.bc}}; background: {{f.bg}}; color: {{f.fg}}; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.3">{{f.n}} · {{f.t}}</button>
+</template>
+</div>
+<p style="margin: 0; font-size: 13.5px; color: #C5CDD6; min-height: 66px">{{fwText}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 09 VISION -->
+<section id="vision" style="padding: 140px 0 120px; position: relative">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px; text-align: center; display: flex; flex-direction: column; align-items: center">
+<div style="font-family: 'Silkscreen', monospace; font-size: 13px; letter-spacing: 2px; color: #42F5C5">[ 09 ] Long-term vision</div>
+<img class="rv" src="logo.png" alt="Comptroller pixel clipboard logo" style="width: 150px; height: 173px; image-rendering: pixelated; margin: 32px 0 28px">
+<p class="rv" style="margin: 0 0 34px; max-width: 780px; font-size: 18px; line-height: 1.6; color: #C5CDD6">Comptroller aims to become the security and financial oversight standard for the autonomous agent economy: a decentralized comptroller responsible for protecting, auditing, and governing machine-controlled capital in a post-quantum world.</p>
+<h2 data-scr="1" class="h2x" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 52px; line-height: 1.1; color: #F4FBFF; margin: 0 0 6px">AI agents execute.</h2>
+<h2 class="h2x glitch" style="font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 52px; line-height: 1.1; color: #42F5C5; margin: 0 0 40px">Comptroller ensures they can be trusted.</h2>
+<div style="display: inline-flex; align-items: center; gap: 12px; border: 2px solid {{stampC}}; padding: 12px 20px; font-family: 'Silkscreen', monospace; font-size: 14px; letter-spacing: 2px; color: {{stampC}}"><span style="width: 10px; height: 10px; background: {{stampC}}"></span>{{stamp}}</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top: 2px solid #1C2E45; background: #050D17; padding: 40px 0">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px"><img src="logo.png" alt="" style="width: 26px; height: 30px; image-rendering: pixelated"><span style="font-family: 'Silkscreen', monospace; color: #F4FBFF; font-size: 15px; letter-spacing: 2px">COMPTROLLER</span></div>
+<div style="font-size: 12.5px; color: #8A9BB0">Autonomous intelligence. Quantum-resistant security. · Built on Solana</div>
+<div style="display: flex; align-items: center; gap: 18px; font-family: 'Silkscreen', monospace; font-size: 11px; color: #8A9BB0"><a href="https://x.com/ComptrollerLive" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; color: #C5CDD6; text-decoration: none; min-height: 44px"><svg width="14" height="12" viewBox="0 0 9 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#C5CDD6" d="M0 0h2v1h-2zM7 0h2v1h-2zM1 1h2v1h-2zM6 1h2v1h-2zM2 2h2v1h-2zM5 2h2v1h-2zM3 3h3v1h-3zM3 4h3v1h-3zM2 5h2v1h-2zM5 5h2v1h-2zM1 6h2v1h-2zM6 6h2v1h-2zM0 7h2v1h-2zM7 7h2v1h-2z"/></svg>@ComptrollerLive</a><span>© 2026 Comptroller</span></div>
+</div>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
